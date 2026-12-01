@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Github, Lock, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { projects, type Project } from "../data/portfolio";
 import { lockScroll } from "../lib/scroll";
 import ProjectVisual from "./ProjectVisual";
@@ -54,6 +54,7 @@ function ProjectCard({
     lx.set(e.clientX - r.left);
     ly.set(e.clientY - r.top);
   };
+
   const onLeave = () => {
     rx.set(0);
     ry.set(0);
@@ -84,11 +85,13 @@ function ProjectCard({
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
               <ProjectVisual motif={p.motif} cover />
             </div>
+
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style={{ background: shine }}
             />
+
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute top-0 left-0 hidden font-mono text-[10px] tracking-[0.2em] text-fg uppercase md:block"
@@ -98,6 +101,7 @@ function ProjectCard({
                 Open case study
               </span>
             </motion.div>
+
             <span className="absolute top-3 left-3 rounded-full border border-line bg-bg px-2.5 py-0.5 font-mono text-[10px] tracking-[0.18em] text-muted">
               {p.index}
             </span>
@@ -109,9 +113,11 @@ function ProjectCard({
             <span>{p.kind}</span>
             <span>{p.year}</span>
           </div>
+
           <h3 className="mt-3 text-[clamp(1.5rem,2vw,1.9rem)] leading-[1.05] font-medium tracking-[-0.035em]">
             {p.title}
           </h3>
+
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
             {p.summary}
           </p>
@@ -135,6 +141,7 @@ function ProjectCard({
               </li>
             ))}
           </ul>
+
           <div className="mt-auto flex flex-wrap items-center gap-5 pt-6">
             <button
               type="button"
@@ -147,18 +154,20 @@ function ProjectCard({
                 className="transition-transform duration-500 group-hover:translate-x-1"
               />
             </button>
+
             {p.github ? (
               <a
                 href={p.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label={`View ${p.title} source code on GitHub`}
                 className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
               >
                 <Github size={14} /> Source
               </a>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-sm text-faint">
-                <Lock size={12} /> Private repo
+                <Github size={12} /> Repository link not added yet
               </span>
             )}
           </div>
@@ -185,14 +194,17 @@ function CaseStudy({
     lockScroll(true);
     const prev = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+
       if (e.key === "Tab" && panelRef.current) {
         const f = panelRef.current.querySelectorAll<HTMLElement>(
           "a[href], button:not([disabled])",
         );
         const first = f[0];
         const last = f[f.length - 1];
+
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last.focus();
@@ -202,7 +214,9 @@ function CaseStudy({
         }
       }
     };
+
     window.addEventListener("keydown", onKey);
+
     return () => {
       lockScroll(false);
       window.removeEventListener("keydown", onKey);
@@ -226,6 +240,7 @@ function CaseStudy({
         onClick={onClose}
         aria-hidden="true"
       />
+
       <motion.div
         ref={panelRef}
         role="dialog"
@@ -242,6 +257,7 @@ function CaseStudy({
           <span className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
             Case study {p.index} / 0{projects.length}
           </span>
+
           <button
             ref={closeRef}
             type="button"
@@ -265,12 +281,14 @@ function CaseStudy({
             <div className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
               {p.kind} · {p.year}
             </div>
+
             <h2
               id="case-title"
               className="mt-4 text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.9] font-medium tracking-[-0.055em]"
             >
               {p.title}
             </h2>
+
             <p className="mt-8 max-w-[52ch] text-[clamp(1.1rem,1.6vw,1.4rem)] leading-[1.45] text-muted">
               {p.summary}
             </p>
@@ -289,9 +307,12 @@ function CaseStudy({
                 </div>
               ))}
             </dl>
-            <p className="mt-3 font-mono text-[10px] tracking-[0.15em] text-faint uppercase">
-              Figures as reported on my résumé
-            </p>
+
+            {p.metrics.length > 0 && (
+              <p className="mt-3 font-mono text-[10px] tracking-[0.15em] text-faint uppercase">
+                Figures as reported on my résumé
+              </p>
+            )}
 
             <div className="mt-16 grid gap-12 md:grid-cols-12 md:gap-6">
               <div className="md:col-span-4">
@@ -299,6 +320,7 @@ function CaseStudy({
                   My contribution
                 </h3>
               </div>
+
               <ul className="space-y-6 md:col-span-8">
                 {p.contribution.map((c, i) => (
                   <li
@@ -320,6 +342,7 @@ function CaseStudy({
                   Highlights &amp; stack
                 </h3>
               </div>
+
               <div className="md:col-span-8">
                 <ul className="grid gap-3 sm:grid-cols-2">
                   {p.features.map((f) => (
@@ -332,6 +355,7 @@ function CaseStudy({
                     </li>
                   ))}
                 </ul>
+
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {p.stack.map((s) => (
                     <li
@@ -342,12 +366,13 @@ function CaseStudy({
                     </li>
                   ))}
                 </ul>
+
                 <div className="mt-10 flex flex-wrap gap-3">
                   {p.github ? (
                     <a
                       href={p.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg"
                     >
                       <Github size={15} /> View on GitHub{" "}
@@ -355,14 +380,15 @@ function CaseStudy({
                     </a>
                   ) : (
                     <span className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-muted">
-                      <Lock size={14} /> Repository is private for now
+                      <Github size={14} /> Repository link not added yet
                     </span>
                   )}
+
                   {p.live && (
                     <a
                       href={p.live}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm"
                     >
                       Live site <ArrowUpRight size={14} />
@@ -386,6 +412,7 @@ function CaseStudy({
                   {next.title}
                 </span>
               </span>
+
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:bg-fg group-hover:text-bg">
                 <ArrowRight size={18} />
               </span>
@@ -422,6 +449,7 @@ export default function Projects() {
             />
           </h2>
         </div>
+
         <p className="max-w-[34ch] text-sm text-muted md:text-right">
           Five projects showcasing my work in Data Analytics, Machine Learning
           and AI. Open any card for the full case study.

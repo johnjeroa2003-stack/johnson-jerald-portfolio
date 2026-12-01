@@ -202,6 +202,7 @@ export const projects: Project[] = [
       { value: "1.0", label: "Test accuracy" },
       { value: "3", label: "Sentiment categories" },
     ],
+    github: "https://github.com/johnjeroa2003-stack/AI_Echo_Project",
     motif: "flow",
   },
   {
@@ -229,6 +230,7 @@ export const projects: Project[] = [
       { value: "98.75%", label: "Kidney model accuracy" },
       { value: "76.07%", label: "Liver model accuracy" },
     ],
+    github: "https://github.com/johnjeroa2003-stack/multi_disease_project",
     motif: "tenants",
   },
   {
@@ -252,6 +254,7 @@ export const projects: Project[] = [
       "Data visualization",
     ],
     metrics: [],
+    github: "https://github.com/johnjeroa2003-stack/AgriDataExplorer",
     motif: "scan",
   },
   {
@@ -273,6 +276,7 @@ export const projects: Project[] = [
       "Structured police post logs",
     ],
     metrics: [],
+    github: "https://github.com/johnjeroa2003-stack/Project_1",
     motif: "flow",
   },
 ];
