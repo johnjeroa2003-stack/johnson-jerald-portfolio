@@ -38,17 +38,6 @@ function ScrubStatement() {
     return () => ctx.revert();
   }, [reduce]);
 
-  const highlightedSkills = new Set([
-    "Python,",
-    "SQL,",
-    "Power",
-    "BI,",
-    "Machine",
-    "Learning",
-    "and",
-    "Deep",
-  ]);
-
   return (
     <p
       ref={ref}
